@@ -1,0 +1,41 @@
+:root {
+  --bg-void: #06070a;
+  --bg-panel: #0d1017;
+  --bg-elevated: #141923;
+  --line-dim: rgba(148, 163, 184, 0.14);
+  --line-bright: rgba(245, 158, 11, 0.45);
+  --amber: #f59e0b;
+  --emerald: #10b981;
+  --crimson: #ef4444;
+  --text-main: #f1f5f9;
+  --text-dim: #8492a6;
+  --font-ui: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --font-mono: 'Consolas', 'Courier New', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--bg-void);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(245, 158, 11, 0.06), transparent 38%),
+    radial-gradient(circle at 82% 88%, rgba(16, 185, 129, 0.05), transparent 40%),
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+  color: var(--text-main);
+  font-family: var(--font-ui);
+  min-height: 100vh;
+  padding: 24px;
+  overflow-x: hidden;
+}
+
+.scanline-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0px, transparent 3px, rgba(0, 0, 0, 0.16) 4px);
+  z-index: 999;
+}
+
+code { font-family: var(--font-mono); color: var(--amber); }

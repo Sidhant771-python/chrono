@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHRONOGUARD // PRE-EXECUTION RANSOMWARE INTERCEPTOR v5.0</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+
+  <script src="saved_records/chronoguard_unified_store.js"></script>
+  <script src="data/database.js"></script>
+  <script src="data/quarantine_vault.js"></script>
+  <script src="data/behavioral_rules.js"></script>
+</head>
+<body>
+  <div class="scanline-overlay"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="logo-cluster">
+        <div class="chrono-ring"></div>
+        <div>
+          <div class="sys-tag">PRE-EXECUTION JITTER &amp; BEHAVIORAL KERNEL // 2050.5</div>
+          <h1>CHRONOGUARD <span class="ver">INTERCEPTOR</span></h1>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="interceptor" onclick="UIController.switchTab('interceptor')">
+          <span class="dot"></span> 01 // JITTER INTERCEPTOR
+        </button>
+        <button class="tab-btn" data-tab="quarantine" onclick="UIController.switchTab('quarantine')">
+          <span class="dot"></span> 02 // QUARANTINE VAULT
+        </button>
+        <button class="tab-btn" data-tab="transactions" onclick="UIController.switchTab('transactions')">
+          <span class="dot"></span> 03 // DATA TRANSACTIONS
+        </button>
+        <button class="tab-btn" data-tab="reports" onclick="UIController.switchTab('reports')">
+          <span class="dot"></span> 04 // LIVE REPORTS &amp; DB
+        </button>
+      </nav>
+
+      <div class="sys-status">
+        <span class="pulse"></span>
+        <span>STORE: chronoguard_unified_store.js</span>
+      </div>
+    </header>
+
+    <!-- Telemetry KPI Strip -->
+    <section class="telemetry-grid">
+      <div class="tele-card">
+        <div class="tele-label">TOTAL INSPECTED PAYLOADS</div>
+        <div class="tele-val" id="kpiTotal">00</div>
+        <div class="tele-sub">BINARIES / SCRIPTS / DOCS</div>
+      </div>
+      <div class="tele-card safe-border">
+        <div class="tele-label">VERIFIED BENIGN</div>
+        <div class="tele-val safe-txt" id="kpiVerified">00</div>
+        <div class="tele-sub">ZERO ENCRYPTION ANOMALY</div>
+      </div>
+      <div class="tele-card danger-border">
+        <div class="tele-label">RANSOMWARE INTERCEPTED</div>
+        <div class="tele-val danger-txt" id="kpiIntercepted">00</div>
+        <div class="tele-sub">PRE-EXECUTION BLOCKED</div>
+      </div>
+      <div class="tele-card">
+        <div class="tele-label">LIVE TELEMETRY REPORTS</div>
+        <div class="tele-val accent-txt" id="kpiReports">00</div>
+        <div class="tele-sub">SAVED IN UNIFIED STORE</div>
+      </div>
+    </section>
+
+    <!-- MODULE 01: PRE-EXECUTION JITTER & ENTROPY INTERCEPTOR -->
+    <main id="tab-interceptor" class="tab-view active">
+      <div class="drop-chamber" id="dropZone" onclick="document.getElementById('payloadInput').click()">
+        <div class="chamber-content">
+          <div class="reticle">⏱</div>
+          <h2>DROP SUSPICIOUS BINARY, SCRIPT, LOG, OR DOCUMENT</h2>
+          <p>Accepts <strong>EXE, DLL, PS1, BAT, SH, PY, JS, PDF, DOCX, ZIP, LOG, TXT</strong> — Measures Shannon entropy, timing-jitter waveforms &amp; ransomware API hooks before execution.</p>
+          <button type="button" class="cyber-btn primary-btn">INSPECT PAYLOAD PRE-EXECUTION</button>
+          <input type="file" id="payloadInput" />
+        </div>
+      </div>
+
+      <section class="console-box" id="scanConsole">
+        <div class="console-head">
+          <div>
+            <span class="mono-id" id="activeTxnId">CG-TXN-000</span>
+            <strong id="activeFileName">Awaiting payload...</strong>
+          </div>
+          <div id="verdictBadge"></div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="stageLabel">IDLE</span>
+          <span id="stagePct">0%</span>
+        </div>
+
+        <div class="split-inspector">
+          <div class="pane">
+            <div class="pane-title">TIMING-JITTER OSCILLOSCOPE &amp; ENTROPY SPECTRUM</div>
+            <div class="canvas-stage">
+              <canvas id="jitterCanvas" width="540" height="270"></canvas>
+            </div>
+            <div class="pane-actions">
+              <button id="downloadSnapshotBtn" class="cyber-btn safe-btn" style="display:none;" onclick="AppKernel.downloadCurrentSnapshot()">
+                DOWNLOAD JITTER GRAPH (.PNG)
+              </button>
+              <button id="downloadAuditPdfBtn" class="cyber-btn safe-btn" style="display:none;" onclick="AppKernel.downloadCurrentAuditPDF()">
+                DOWNLOAD AUDIT REPORT (.PDF)
+              </button>
+              <button id="exportStoreBtn" class="cyber-btn primary-btn" style="display:none;" onclick="StorageManager.exportUnifiedStoreJS()">
+                SAVE chronoguard_unified_store.js
+              </button>
+            </div>
+          </div>
+
+          <div class="pane">
+            <div class="pane-title">BEHAVIORAL HEURISTIC &amp; SYSCALL TRACE</div>
+            <pre class="terminal-log" id="auditOutput">Kernel armed. Upload any binary, script, or document to inspect pre-execution behavior.</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MODULE 02: QUARANTINE & SNAPSHOT VAULT -->
+    <section id="tab-quarantine" class="tab-view">
+      <div class="section-bar">
+        <div>
+          <h3>QUARANTINE ARCHIVE &amp; JITTER SNAPSHOTS</h3>
+          <p>Download jitter waveform <code>.png</code> images into <code>saved_records/quarantine_snapshots/</code> and forensic <code>.pdf</code> reports into <code>saved_records/audit_pdfs/</code> to open directly inside VS Code.</p>
+        </div>
+        <div class="btn-group">
+          <input type="text" id="vaultSearch" class="cyber-input" placeholder="Search quarantined items..." onkeyup="UIController.renderQuarantineVault()" />
+          <button class="cyber-btn primary-btn" onclick="StorageManager.exportUnifiedStoreJS()">SAVE chronoguard_unified_store.js</button>
+          <button class="cyber-btn danger-btn" onclick="StorageManager.resetAll()">RESET STORE</button>
+        </div>
+      </div>
+
+      <div id="vaultGalleryGrid" class="vault-grid"></div>
+    </section>
+
+    <!-- MODULE 03: DATA TRANSACTIONS LEDGER -->
+    <section id="tab-transactions" class="tab-view">
+      <div class="section-bar">
+        <div>
+          <h3>DATA TRANSACTION &amp; INTERCEPTION LEDGER</h3>
+          <p>Immutable pre-execution inspection log saved inside <code>saved_records/chronoguard_unified_store.js</code>.</p>
+        </div>
+        <div class="btn-group">
+          <input type="text" id="txnSearch" class="cyber-input" placeholder="Filter by ID, filename, format..." onkeyup="UIController.renderTransactions()" />
+          <select id="txnStatusFilter" class="cyber-input" onchange="UIController.renderTransactions()">
+            <option value="ALL">ALL VERDICTS</option>
+            <option value="VERIFIED">VERIFIED ONLY</option>
+            <option value="INTERCEPTED">INTERCEPTED ONLY</option>
+          </select>
+          <button class="cyber-btn primary-btn" onclick="StorageManager.exportUnifiedStoreJS()">SAVE chronoguard_unified_store.js</button>
+        </div>
+      </div>
+
+      <div class="ledger-frame">
+        <table class="cyber-table">
+          <thead>
+            <tr>
+              <th>TXN HASH / ID</th>
+              <th>TIMESTAMP (UTC)</th>
+              <th>PAYLOAD</th>
+              <th>FORMAT</th>
+              <th>ENTROPY</th>
+              <th>JITTER RISK</th>
+              <th>VERDICT</th>
+              <th>BEHAVIORAL DIAGNOSTICS</th>
+            </tr>
+          </thead>
+          <tbody id="txnTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MODULE 04: LIVE TELEMETRY REPORTS & DB -->
+    <section id="tab-reports" class="tab-view">
+      <div class="section-bar">
+        <div>
+          <h3>LIVE TELEMETRY REPORT INGESTION &amp; UNIFIED STORE</h3>
+          <p>Upload live endpoint/Sysmon logs (<strong>LOG, TXT, JSON, CSV, PDF, DOCX</strong>) for live jitter &amp; ransomware rule evaluation and commit to <code>chronoguard_unified_store.js</code>.</p>
+        </div>
+        <div class="btn-group">
+          <button class="cyber-btn primary-btn" onclick="document.getElementById('liveReportInput').click()">
+            + UPLOAD LIVE REPORT
+          </button>
+          <input type="file" id="liveReportInput" accept=".txt,.json,.csv,.log,.md,.pdf,.docx" />
+          <button class="cyber-btn safe-btn" onclick="StorageManager.exportUnifiedStoreJS()">SAVE chronoguard_unified_store.js</button>
+          <button class="cyber-btn" onclick="StorageManager.exportFullJSON()">EXPORT JSON</button>
+        </div>
+      </div>
+
+      <div class="live-stream-panel">
+        <div class="live-stream-top">
+          <div>
+            <span class="live-tag">LIVE TELEMETRY PROCESSOR</span>
+            <strong id="liveReportName">No live report ingested yet</strong>
+          </div>
+          <span id="liveReportStatus" class="mono-id">STANDBY</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-bar" id="liveReportBar"></div>
+        </div>
+        <pre class="terminal-log" id="liveReportOutput" style="margin-top: 12px; max-height: 170px;">Upload a live log or telemetry report above to compute jitter metrics, detect ransomware staging commands, and save into chronoguard_unified_store.js.</pre>
+      </div>
+
+      <div class="report-grid" style="margin-top: 20px;">
+        <div class="report-card">
+          <h4>PAYLOAD FORMAT DISTRIBUTION</h4>
+          <div id="formatBars" class="bar-stack"></div>
+        </div>
+
+        <div class="report-card">
+          <h4>ENDPOINT SHIELD INTEGRITY &amp; STORE SYNC</h4>
+          <div class="integrity-box">
+            <div class="ring-wrap">
+              <div class="ring-metric" id="cleanRateText">0%</div>
+              <span>CLEAN RATE</span>
+            </div>
+            <div class="integrity-notes">
+              <p><strong>Unified Save File:</strong> <code>saved_records/chronoguard_unified_store.js</code></p>
+              <p><strong>VS Code Folders:</strong> <code>quarantine_snapshots/</code> (.PNG) &amp; <code>audit_pdfs/</code> (.PDF)</p>
+              <p id="lastScanReport"><strong>Last Live Report:</strong> N/A</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="report-card" style="margin-top: 20px;">
+        <h4>SAVED LIVE TELEMETRY REPORTS IN UNIFIED STORE</h4>
+        <div class="ledger-frame" style="margin-top: 12px;">
+          <table class="cyber-table">
+            <thead>
+              <tr>
+                <th>REPORT ID</th>
+                <th>UPLOADED AT</th>
+                <th>REPORT FILE</th>
+                <th>FORMAT</th>
+                <th>JITTER &amp; SYSCALL METRICS</th>
+                <th>THREAT</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody id="liveReportsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="assets/js/core/config.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/security/entropy_analyzer.js"></script>
+  <script src="assets/js/security/jitter_detector.js"></script>
+  <script src="assets/js/parsers/binary_parser.js"></script>
+  <script src="assets/js/parsers/pdf_parser.js"></script>
+  <script src="assets/js/parsers/docx_parser.js"></script>
+  <script src="assets/js/parsers/text_parser.js"></script>
+  <script src="assets/js/storage/storage_manager.js"></script>
+  <script src="assets/js/ui/ui_controller.js"></script>
+  <script src="assets/js/core/app.js"></script>
+</body>
+</html>
